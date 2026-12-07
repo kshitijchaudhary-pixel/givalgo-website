@@ -570,6 +570,61 @@ for path, uc in USECASES.items():
     open(os.path.join(R, path, 'index.html'),'w').write(html)
     print(path, len(html))
 
+# ---------------- /for/cpas/ (linked from the tax-preparer outreach emails; not in the nav menus) ----------------
+CPA_CSS="""  <style>
+  .lh { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; font-size: 14px; background: var(--c-panel-2); }
+  .lh span { font-size: 12px; color: var(--c-muted); }
+  .lr { padding: 14px 18px; border-top: 1px solid var(--c-border); display: grid; gap: 5px; }
+  .lr-t { display: flex; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; font-size: 15px; }
+  .lr-t span, .lr-c { font-size: 13px; color: var(--c-muted); }
+  .lr-w { font-size: 14px; font-weight: 600; color: var(--c-teal); }
+  .sig-n { font-size: 34px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; color: var(--c-teal); }
+  .src { margin-top: 18px; }
+  #sample .lead { max-width: 620px; }
+  #sample .hint { font-size: 15px; color: var(--c-muted); }
+  </style>
+"""
+CPA_ROWS=[('Community health center','Ohio · $6.2M revenue','No paid preparer on its latest 990','CFO'),
+ ('Youth services nonprofit','Ohio · $2.8M revenue','Changed preparer firms last filing','Executive director'),
+ ('Affordable housing group','Ohio · $4.1M revenue','First federal single audit','Finance director'),
+ ('Family foundation','Ohio · new this year','Recently recognized by the IRS','Trustee')]
+CPA_SIGNALS=[('12,200','No paid preparer','Charities with $1M+ revenue whose latest 990 lists no paid preparer.'),
+ ('13,900','Changed preparers','Nonprofits with $1M+ revenue whose latest return was prepared by a different firm than the year before.'),
+ ('13,500','Outgrew the 990-EZ','Organizations that moved from the 990-EZ to a full Form 990.'),
+ ('2,800+','First single audit','Nonprofits that had their first federal single audit in 2024.'),
+ ('6,200','New private foundations','Recognized by the IRS in the past 12 months, with a 990-PF due every year.'),
+ ('Yours','Your own criteria','State, revenue, sector, or anything else that describes your best clients.')]
+CPA_STEPS=[('Tell us who you want','Size, state, sector, or other parameters. "$1–5M social service nonprofits in Ohio" is enough to start.'),
+ ('Talk for 15 minutes','A quick call with a co-founder to pin down the details and what makes a good client for your firm.'),
+ ('Get your list in 48 hours','Nonprofits that fit, why each one is a good prospect, and a named decision-maker to contact.')]
+CPA_MAIN=('<main id="main">\n<section class="uc-hero dark" id="top">\n  <div class="container">\n'
+ '    <div class="col-text"><div class="eyebrow">FOR CPAS &amp; TAX PREPARERS</div><h1>Find your next nonprofit clients.</h1>'
+ '<p class="lead">Tell us the kind of nonprofit you want to work with. We send you a researched list, with why each one is a good prospect and who to contact.</p>'
+ '<div class="cta-row"><a class="btn btn-primary" href="#sample">Get 10 sample nonprofits</a><button type="button" class="btn btn-outline" onclick="openModal()">Book a call</button></div><p class="hint">No call needed for the sample</p></div>\n'
+ '    <div class="uc-visual"><div class="verify-card"><div class="lh"><b>Your prospect list</b><span>Illustrative example</span></div>'
+ + ''.join('<div class="lr"><div class="lr-t"><b>%s</b><span>%s</span></div><div class="lr-w">%s</div><div class="lr-c">Contact: %s, by name</div></div>'%r for r in CPA_ROWS)
+ + '</div></div>\n  </div>\n</section>\n<section class="sec" id="features">\n  <div class="container">\n    <div class="eyebrow">WHO WE CAN FIND</div>\n    <h2>Nonprofits with a reason to talk to you.</h2>\n'
+ '    <p class="lead lead-narrow">We track US nonprofits and foundations through IRS filings, federal audit records, and their own websites.</p>\n    <div class="uc-grid">'
+ + ''.join('<div class="uc-tile"><div class="sig-n">%s</div><h3>%s</h3><p>%s</p></div>'%t for t in CPA_SIGNALS)
+ + '</div>\n    <p class="hint src">National counts, December 2026. Return-based counts use tax year 2023 filings. Preparer changes include some firm mergers.</p>\n  </div>\n</section>\n'
+ '<section class="sec sec-alt" id="how">\n  <div class="container">\n    <div class="eyebrow">HOW IT WORKS</div>\n    <h2>From a short call to a list in 48 hours.</h2>\n    <div class="how">'
+ + ''.join('<div class="how-step"><span class="how-n">%d</span><div class="how-body"><h3>%s</h3><p>%s</p></div></div>'%(i,t,d) for i,(t,d) in enumerate(CPA_STEPS,1))
+ + '</div>\n  </div>\n</section>\n<section class="sec close" id="sample">\n  <div class="container">\n    <h2>Get 10 sample nonprofits.</h2>\n'
+ '    <p class="lead">Reply to our email with the kind of client you want, for example "$1–5M social service nonprofits in Ohio". We\'ll send you 10 matches.</p>\n'
+ '    <div class="cta-row center"><button type="button" class="btn btn-primary" onclick="openModal()">Book a call</button></div>\n'
+ '    <p class="hint">Don\'t have an email from us? Book a call and we\'ll bring a sample list.</p>\n  </div>\n</section>\n</main>\n')
+def _swap(s, a, b):
+    assert a in s, a
+    return s.replace(a, b)
+CPA_MODAL=_swap(MODAL,'Book a Demo','Book a call')
+CPA_MODAL=_swap(CPA_MODAL,"Schedule a 30-minute call with one of our co-founders. We'll walk you through the platform and discuss your use case.","Tell one of our co-founders which nonprofits you want as clients. We'll send your list within 48 hours of the call.")
+CPA_MODAL=_swap(CPA_MODAL,"30 minutes · No commitment · We'll send a calendar invite","Plan on 15 minutes. The calendar holds 30 in case you have questions.")
+html=(head('For CPAs and Tax Preparers | Givalgo','Tell us the kind of nonprofit clients you want. Get a researched list within 48 hours of a short call, with why each one is a good prospect and who to contact.','https://givalgo.ai/for/cpas/',CPA_CSS)
+      +'<body>\n\n'+CPA_MODAL+'\n<div id="main-site">\n'+_swap(nav(current='/for/cpas/')+CPA_MAIN+footer(True),'Book a demo','Book a call')+'</div>\n'+scripts(False)+'</body>\n</html>\n').replace('@@LOGO@@',LOGO)
+os.makedirs(os.path.join(R,'for/cpas'), exist_ok=True)
+open(os.path.join(R,'for/cpas','index.html'),'w').write(html)
+print('for/cpas', len(html))
+
 # ---------------- Insights (articles in build/insights/*.html: JSON front matter + body) ----------------
 import json, datetime, html as _html
 def _load_insights():
@@ -664,7 +719,7 @@ for m in INSIGHTS:
 # ---------------- sitemap.xml ----------------
 SITEMAP_BASE=[('https://givalgo.ai/','2026-09-18','1.0'),('https://givalgo.ai/pricing/','2026-09-18','0.8'),
               ('https://givalgo.ai/for/daf-sponsors/','2026-09-18','0.8'),('https://givalgo.ai/for/platforms/','2026-09-18','0.8'),
-              ('https://givalgo.ai/for/foundations/','2026-09-18','0.8')]
+              ('https://givalgo.ai/for/foundations/','2026-09-18','0.8'),('https://givalgo.ai/for/cpas/','2026-12-07','0.8')]
 sm=SITEMAP_BASE+[('https://givalgo.ai/insights/',INSIGHTS[0]['date'],'0.8')]+[('https://givalgo.ai/insights/%s/'%m['slug'],m.get('updated',m['date']),'0.7') for m in INSIGHTS]
 open(os.path.join(R,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join('  <url><loc>%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n'%u for u in sm) + '</urlset>\n')

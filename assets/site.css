@@ -382,6 +382,10 @@ section[id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
 #api-pricing h2 { font-size: 32px; }
 
 /* Responsive */
+/* Six menu items: keep the nav on one line in narrow desktop windows */
+.nav-links > a, .menu-btn, .nav-signin { white-space: nowrap; }
+.nav-inner > .logo, .menu-btn svg { flex-shrink: 0; }
+@media (min-width: 961px) and (max-width: 1120px) { .nav-inner { gap: 20px; } .nav-links > a { padding: 8px 10px; } .menu-btn { padding: 0 10px; } }
 @media (max-width: 960px) {
   h1 { font-size: 44px; } h2 { font-size: 32px; }
   .nav-links { display: none; } .nav-signin { display: none; } .nav-actions .btn { display: none; }

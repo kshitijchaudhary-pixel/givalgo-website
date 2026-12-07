@@ -91,13 +91,13 @@ def nav(on_pricing=False, current=None):
               '<div class="menu-panel" id="usecasesPanel" role="menu">'
               + ''.join('<a role="menuitem" href="%s"%s><b>%s</b><span>%s</span></a>'%(h, ' aria-current="page"' if h==current else '', t, d) for h,t,d in USECASE_LINKS) +
               '</div></div>')
-    links=[('Insights','/insights/'),('Docs','https://docs.givalgo.ai/'),('Pricing','/pricing/')]
+    links=[('Insights','/insights/'),('Docs','https://docs.givalgo.ai/'),('Pricing','/pricing/'),('Team','/team/')]
     a=''.join('<a href="%s"%s>%s</a>'%(h,' aria-current="page"' if ((t=='Pricing' and on_pricing) or (current or '').startswith(h)) else '',t) for t,h in links)
     def m_link(t,h): return '<a onclick="closeMobileNav()" href="%s">%s</a>'%(h,t)
     def m_group(label, links): return '<details class="m-group"><summary>%s %s</summary><div class="m-sub">%s</div></details>'%(label, CHEV, ''.join(m_link(t,h) for t,h in links))
     mobile=(m_group('Products',[('Discover',p+'#discover'),('APIs',p+'#apis')])
             +m_group('Use Cases',[(t,h) for h,t,d in USECASE_LINKS])
-            +m_link('Insights','/insights/')+m_link('Docs','https://docs.givalgo.ai/')+m_link('Pricing','/pricing/'))
+            +m_link('Insights','/insights/')+m_link('Docs','https://docs.givalgo.ai/')+m_link('Pricing','/pricing/')+m_link('Team','/team/'))
     return '''<a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="siteNav">
   <div class="container nav-inner">
@@ -626,6 +626,49 @@ os.makedirs(os.path.join(R,'for/cpas'), exist_ok=True)
 open(os.path.join(R,'for/cpas','index.html'),'w').write(html)
 print('for/cpas', len(html))
 
+# ---------------- /team/ ----------------
+LI_ICON='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3V9.75zM9.5 9.75h3.8v1.55h.05c.53-.95 1.83-1.95 3.76-1.95 4.02 0 4.76 2.5 4.76 5.76V21h-4v-5.2c0-1.24-.02-2.84-1.83-2.84-1.83 0-2.11 1.35-2.11 2.75V21h-4V9.75z"/></svg>'
+MAIL_ICON='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3.5 7l8.5 6 8.5-6"></path></svg>'
+TEAM=[dict(img='kshitij',name='Kshitij Chaudhary',first='Kshitij',role='Co-founder &amp; CEO',li='https://www.linkedin.com/in/chaudharykshitij/',
+  bio='A two-time impact founder and nonprofit board advisor, Kshitij has counseled governments, donors, and corporations on impact strategy, led a $200M+ grantmaking program at an a16z-backed Web3 foundation, and built products at Amazon. Kshitij is an alumnus of the prestigious ODI Fellowship for economists and a recipient of Harvard’s Goldsmith Fellowship for exemplary nonprofit leadership.',
+  prev='Amazon, Dapper Labs, Invest India, ODI',edu='Harvard Business School, University of Oxford'),
+ dict(img='nishant',name='Nishant Sapru',first='Nishant',role='Co-founder &amp; CPTO',li='https://www.linkedin.com/in/nishantsapru/',
+  bio='An engineer turned product leader, Nishant built philanthropy software for Fortune 500 companies at Benevity, helping donations grow past $3B, along with compliance and payment products in fintech and anti-money laundering systems for Citi and Morgan Stanley. At CIBC, Nishant launched and scaled digital onboarding, growing adoption more than fivefold to 260,000 users.',
+  prev='Benevity, CIBC',edu='University of Toronto, Ramaiah Institute of Technology')]
+TEAM_CSS="""  <style>
+  .team-hero { padding: 104px 0 280px; }
+  .team-hero .container { display: block; }
+  .team-hero .container > * { max-width: 980px; margin-left: auto; margin-right: auto; }
+  .team-hero h1 { font-size: 60px; line-height: 1.05; text-wrap: balance; }
+  .team-hero .lead { margin-top: 24px; padding-right: min(34%, 340px); font-size: 20px; }
+  .team-sec.sec { padding-top: 0; display: flow-root; }
+  .team { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; max-width: 980px; margin: -200px auto 0; position: relative; z-index: 1; }
+  .person img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 10; object-fit: cover; border-radius: 16px; background: #C4C8CD; }
+  .person-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-top: 28px; }
+  .person h2 { font-size: 32px; line-height: 1.15; }
+  .person .role { margin-top: 6px; font-size: 17px; color: var(--c-muted); }
+  .person .links { display: flex; flex-shrink: 0; gap: 8px; }
+  .person .li { flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 10px; border: 1px solid var(--c-border); color: var(--c-text); transition: background .15s ease, color .15s ease; }
+  .person .li:hover { background: #0C1830; color: #FFFFFF; }
+  .person .bio { margin-top: 18px; max-width: 520px; font-size: 17px; line-height: 1.6; color: var(--c-text); }
+  .person dl { margin: 24px 0 0; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px 16px; font-size: 15px; line-height: 1.5; }
+  .person dt { color: var(--c-faint); } .person dd { margin: 0; font-weight: 600; color: var(--c-text); }
+  @media (max-width: 960px) { .team-hero h1 { font-size: 46px; } .team { gap: 24px; } }
+  @media (max-width: 700px) { .team-hero { padding: 56px 0 190px; } .team-hero h1 { font-size: 38px; } .team-hero .lead { font-size: 17px; } .team { grid-template-columns: minmax(0, 1fr); gap: 56px; margin-top: -150px; } .team-hero .lead { padding-right: 0; } .person-head { margin-top: 20px; } .person h2 { font-size: 28px; } }
+  </style>
+"""
+TEAM_MAIN=('<main id="main">\n<section class="uc-hero team-hero dark" id="top"><div class="container"><h1>Making it easier to trust where giving goes.</h1>'
+ '<p class="lead">We have worked with donors, nonprofits, and banks. Now we are building the tools we wanted: one place to research, verify, and monitor any US nonprofit.</p></div></section>\n'
+ '<section class="sec team-sec" id="founders"><div class="container"><div class="team">'
+ + ''.join('<article class="person"><img src="/team/%(img)s.jpg" width="1080" height="1200" alt="%(name)s" /><div class="person-head"><div><h2>%(name)s</h2><p class="role">%(role)s</p></div><div class="links"><a class="li" href="%(li)s" target="_blank" rel="noopener" aria-label="%(name)s on LinkedIn">'%t+LI_ICON+'</a><a class="li" href="mailto:%(img)s@givalgo.ai" aria-label="Email %(name)s" title="%(img)s@givalgo.ai">'%t+MAIL_ICON
+   +'</a></div></div><p class="bio">%(bio)s</p><dl><dt>Previously</dt><dd>%(prev)s</dd><dt>Education</dt><dd>%(edu)s</dd></dl></article>'%t for t in TEAM)
+ + '</div></div></section>\n<section class="sec close" id="get-started"><div class="container"><h2>Talk to a founder.</h2><div class="cta-row center"><button type="button" class="btn btn-primary" onclick="openModal()">Book a demo</button></div><p class="hint">30-minute call · No commitment</p></div></section>\n</main>\n')
+html=(head('Team | Givalgo','Meet the founders of Givalgo: Kshitij Chaudhary and Nishant Sapru.','https://givalgo.ai/team/',TEAM_CSS)
+      +'<body>\n\n'+MODAL+'\n<div id="main-site">\n'+nav(current='/team/')+TEAM_MAIN+footer(True)+'</div>\n'+scripts(False)+'</body>\n</html>\n').replace('@@LOGO@@',LOGO)
+os.makedirs(os.path.join(R,'team'), exist_ok=True)
+open(os.path.join(R,'team','index.html'),'w').write(html)
+print('team', len(html))
+
 # ---------------- Insights (articles in build/insights/*.html: JSON front matter + body) ----------------
 import json, datetime, html as _html
 def _load_insights():
@@ -720,7 +763,7 @@ for m in INSIGHTS:
 # ---------------- sitemap.xml ----------------
 SITEMAP_BASE=[('https://givalgo.ai/','2026-09-18','1.0'),('https://givalgo.ai/pricing/','2026-09-18','0.8'),
               ('https://givalgo.ai/for/daf-sponsors/','2026-09-18','0.8'),('https://givalgo.ai/for/platforms/','2026-09-18','0.8'),
-              ('https://givalgo.ai/for/foundations/','2026-09-18','0.8'),('https://givalgo.ai/for/cpas/','2026-12-07','0.8')]
+              ('https://givalgo.ai/for/foundations/','2026-09-18','0.8'),('https://givalgo.ai/for/cpas/','2026-12-07','0.8'),('https://givalgo.ai/team/','2026-12-07','0.6')]
 sm=SITEMAP_BASE+[('https://givalgo.ai/insights/',INSIGHTS[0]['date'],'0.8')]+[('https://givalgo.ai/insights/%s/'%m['slug'],m.get('updated',m['date']),'0.7') for m in INSIGHTS]
 open(os.path.join(R,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join('  <url><loc>%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n'%u for u in sm) + '</urlset>\n')

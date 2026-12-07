@@ -76,7 +76,8 @@ HEAD_TPL='''<!DOCTYPE html>
 CHEV='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>'
 USECASE_LINKS=[('/for/daf-sponsors/','DAF sponsors &amp; community foundations','Verify every recommendation before it moves'),
                ('/for/platforms/','Grant management &amp; giving platforms','Embed verification and data in your product'),
-               ('/for/foundations/','Private &amp; corporate foundations','Prospect, vet, and brief in one workspace')]
+               ('/for/foundations/','Private &amp; corporate foundations','Prospect, vet, and brief in one workspace'),
+               ('/for/cpas/','CPA and Tax Consultants','Researched lists of nonprofit prospects')]
 def nav(on_pricing=False, current=None):
     p='/' if (on_pricing or current) else ''
     products=('<div class="menu" id="productsMenu">'
@@ -570,7 +571,7 @@ for path, uc in USECASES.items():
     open(os.path.join(R, path, 'index.html'),'w').write(html)
     print(path, len(html))
 
-# ---------------- /for/cpas/ (linked from the tax-preparer outreach emails; not in the nav menus) ----------------
+# ---------------- /for/cpas/ (linked from the tax-preparer outreach emails) ----------------
 CPA_CSS="""  <style>
   .lh { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; font-size: 14px; background: var(--c-panel-2); }
   .lh span { font-size: 12px; color: var(--c-muted); }

@@ -597,7 +597,7 @@ CPA_ROWS=[('Community health center','Ohio · $6.2M revenue','No paid preparer o
  ('Youth services nonprofit','Ohio · $2.8M revenue','Changed preparer firms last filing','Executive director'),
  ('Affordable housing group','Ohio · $4.1M revenue','First federal single audit','Finance director'),
  ('Family foundation','Ohio · new this year','Recently recognized by the IRS','Trustee')]
-CPA_SIGNALS=[('12,200','No paid preparer','Charities with $1M+ revenue whose latest 990 lists no paid preparer.'),
+CPA_SIGNALS=[('6,200','No paid preparer','Charities with $1M+ revenue whose latest 990 lists no paid preparer.'),
  ('13,900','Changed preparers','Nonprofits with $1M+ revenue whose latest return was prepared by a different firm than the year before.'),
  ('13,500','Outgrew the 990-EZ','Organizations that moved from the 990-EZ to a full Form 990.'),
  ('2,800+','First single audit','Nonprofits that had their first federal single audit in 2024.'),

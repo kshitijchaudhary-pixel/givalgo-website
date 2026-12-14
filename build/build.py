@@ -78,6 +78,8 @@ USECASE_LINKS=[('/for/daf-sponsors/','DAF sponsors &amp; community foundations',
                ('/for/platforms/','Grant management &amp; giving platforms','Embed verification and data in your product'),
                ('/for/foundations/','Private &amp; corporate foundations','Prospect, vet, and brief in one workspace'),
                ('/for/cpas/','CPA and Tax Consultants','Researched lists of nonprofit prospects')]
+ABOUT_LINKS=[('/team/','Team','The founders behind Givalgo'),
+             ('/insights/','Insights','Data and analysis on US giving')]
 def nav(on_pricing=False, current=None):
     p='/' if (on_pricing or current) else ''
     products=('<div class="menu" id="productsMenu">'
@@ -91,18 +93,24 @@ def nav(on_pricing=False, current=None):
               '<div class="menu-panel" id="usecasesPanel" role="menu">'
               + ''.join('<a role="menuitem" href="%s"%s><b>%s</b><span>%s</span></a>'%(h, ' aria-current="page"' if h==current else '', t, d) for h,t,d in USECASE_LINKS) +
               '</div></div>')
-    links=[('Insights','/insights/'),('Docs','https://docs.givalgo.ai/'),('Pricing','/pricing/'),('Team','/team/')]
+    about=('<div class="menu" id="aboutMenu">'
+           '<button type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false" aria-controls="aboutPanel" onclick="toggleMenu(event, this)">About '+CHEV+'</button>'
+           '<div class="menu-panel" id="aboutPanel" role="menu">'
+           + ''.join('<a role="menuitem" href="%s"%s><b>%s</b><span>%s</span></a>'%(h, ' aria-current="page"' if h==current else '', t, d) for h,t,d in ABOUT_LINKS) +
+           '</div></div>')
+    links=[('Docs','https://docs.givalgo.ai/'),('Pricing','/pricing/')]
     a=''.join('<a href="%s"%s>%s</a>'%(h,' aria-current="page"' if ((t=='Pricing' and on_pricing) or (current or '').startswith(h)) else '',t) for t,h in links)
     def m_link(t,h): return '<a onclick="closeMobileNav()" href="%s">%s</a>'%(h,t)
     def m_group(label, links): return '<details class="m-group"><summary>%s %s</summary><div class="m-sub">%s</div></details>'%(label, CHEV, ''.join(m_link(t,h) for t,h in links))
     mobile=(m_group('Products',[('Discover',p+'#discover'),('APIs',p+'#apis')])
             +m_group('Use Cases',[(t,h) for h,t,d in USECASE_LINKS])
-            +m_link('Insights','/insights/')+m_link('Docs','https://docs.givalgo.ai/')+m_link('Pricing','/pricing/')+m_link('Team','/team/'))
+            +m_link('Docs','https://docs.givalgo.ai/')+m_link('Pricing','/pricing/')
+            +m_group('About',[(t,h) for h,t,d in ABOUT_LINKS]))
     return '''<a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="siteNav">
   <div class="container nav-inner">
     <a class="logo" href="/" aria-label="Givalgo home">@@LOGO@@</a>
-    <nav class="nav-links" aria-label="Primary">%s%s%s</nav>
+    <nav class="nav-links" aria-label="Primary">%s%s%s%s</nav>
     <div class="nav-actions">
       <a class="nav-signin" href="https://discover.givalgo.ai/?signin=1">Sign in</a>
       <button type="button" class="btn btn-primary btn-sm" onclick="openModal()">Book a demo</button>
@@ -111,7 +119,7 @@ def nav(on_pricing=False, current=None):
   </div>
   <nav class="mobile-nav" id="mobileNav" aria-label="Mobile">%s<a href="https://discover.givalgo.ai/?signin=1">Sign in</a><button type="button" class="btn btn-primary" onclick="closeMobileNav(); openModal()">Book a demo</button></nav>
 </header>
-''' % (products, usecases, a, mobile)
+''' % (products, usecases, a, about, mobile)
 
 FOOTER='''<footer class="footer" id="footer">
   <div class="container footer-grid">
@@ -121,7 +129,7 @@ FOOTER='''<footer class="footer" id="footer">
     </div>
     <div><h4>Products</h4><a href="https://discover.givalgo.ai">Discover</a><a href="/#apis">APIs</a><a href="/pricing/">Pricing</a></div>
     <div><h4>Developers</h4><a href="https://docs.givalgo.ai/">API documentation</a><a href="https://docs.givalgo.ai/">Getting started</a><a href="#" onclick="openModal(); return false;">Book a demo</a></div>
-    <div><h4>Company</h4><a href="/insights/">Insights</a><a href="#" onclick="openModal(); return false;">Contact us</a>%s<a href="https://www.linkedin.com/company/givalgo" target="_blank" rel="noopener">LinkedIn</a></div>
+    <div><h4>Company</h4><a href="/team/">Team</a><a href="/insights/">Insights</a><a href="#" onclick="openModal(); return false;">Contact us</a>%s<a href="https://www.linkedin.com/company/givalgo" target="_blank" rel="noopener">LinkedIn</a></div>
   </div>
   <div class="container footer-bottom">© 2026 Givalgo, Inc. All rights reserved. Data sourced from IRS public records.</div>
 </footer>
@@ -763,7 +771,7 @@ for m in INSIGHTS:
 # ---------------- sitemap.xml ----------------
 SITEMAP_BASE=[('https://givalgo.ai/','2026-09-18','1.0'),('https://givalgo.ai/pricing/','2026-09-18','0.8'),
               ('https://givalgo.ai/for/daf-sponsors/','2026-09-18','0.8'),('https://givalgo.ai/for/platforms/','2026-09-18','0.8'),
-              ('https://givalgo.ai/for/foundations/','2026-09-18','0.8'),('https://givalgo.ai/for/cpas/','2026-12-07','0.8'),('https://givalgo.ai/team/','2026-12-07','0.6')]
+              ('https://givalgo.ai/for/foundations/','2026-09-18','0.8'),('https://givalgo.ai/for/cpas/','2026-12-07','0.8'),('https://givalgo.ai/team/','2026-12-14','0.6')]
 sm=SITEMAP_BASE+[('https://givalgo.ai/insights/',INSIGHTS[0]['date'],'0.8')]+[('https://givalgo.ai/insights/%s/'%m['slug'],m.get('updated',m['date']),'0.7') for m in INSIGHTS]
 open(os.path.join(R,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join('  <url><loc>%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n'%u for u in sm) + '</urlset>\n')

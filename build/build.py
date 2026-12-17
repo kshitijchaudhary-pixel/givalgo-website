@@ -77,7 +77,8 @@ CHEV='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="curren
 USECASE_LINKS=[('/for/daf-sponsors/','DAF sponsors &amp; community foundations','Verify every recommendation before it moves'),
                ('/for/platforms/','Grant management &amp; giving platforms','Embed verification and data in your product'),
                ('/for/foundations/','Private &amp; corporate foundations','Prospect, vet, and brief in one workspace'),
-               ('/for/cpas/','CPA and Tax Consultants','Researched lists of nonprofit prospects')]
+               ('/for/cpas/','CPA and Tax Consultants','Researched lists of nonprofit prospects'),
+               ('/for/nonprofits/','Nonprofits &amp; grantseekers','The foundations most likely to fund you')]
 ABOUT_LINKS=[('/team/','Team','The founders behind Givalgo'),
              ('/insights/','Insights','Data and analysis on US giving')]
 def nav(on_pricing=False, current=None):
@@ -634,6 +635,177 @@ os.makedirs(os.path.join(R,'for/cpas'), exist_ok=True)
 open(os.path.join(R,'for/cpas','index.html'),'w').write(html)
 print('for/cpas', len(html))
 
+# ---------------- /for/nonprofits/ (linked from the nonprofit funder-report outreach emails) ----------------
+NP_ENDPOINT='https://script.google.com/macros/s/AKfycbxujK32XVr0PKyQXhzp_yNTNLtsdsrpaQcyG9N0swhppK17w3oyouaUwNkcLilbGDa0-Q/exec'  # the Apps Script web app URL (ends in /exec); setup: build/nonprofits/README.md
+NP_CSS=CPA_CSS.replace('  </style>','''  .rp-k { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--c-faint); margin-top: 4px; }
+  .rp-n { color: var(--c-teal); font-weight: 800; margin-right: 8px; }
+  .rp ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 13.5px; line-height: 1.5; }
+  .rp ul span, .rp-w { color: var(--c-muted); }
+  .rp-ok { justify-self: start; font-size: 13px; font-weight: 600; color: var(--c-teal); background: rgba(0,180,179,0.14); border-radius: 6px; padding: 4px 10px; }
+  .rp-w { font-size: 13.5px; line-height: 1.5; }
+  .rp-more { font-size: 13px; color: var(--c-muted); background: var(--c-panel-2); }
+  #discover h2 + .lead { margin-top: 14px; }
+  .cmp { margin-top: 28px; border: 1px solid var(--c-border); border-radius: 14px; overflow: hidden; background: var(--c-panel); box-shadow: 0 1px 2px rgba(12,24,48,0.04), 0 8px 24px rgba(12,24,48,0.06); }
+  .cmp-r { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); border-top: 1px solid var(--c-border); }
+  .cmp-r:first-child { border-top: 0; background: var(--c-panel-2); font-weight: 700; }
+  .cmp-r > div { padding: 14px 18px; font-size: 15px; line-height: 1.45; }
+  .cmp-r > div + div { border-left: 1px solid var(--c-border); color: var(--c-muted); }
+  .cmp-r:first-child > div { color: var(--c-text); }
+  .cmp-r:first-child span { display: block; font-size: 12.5px; font-weight: 500; color: var(--c-muted); }
+  .cmp-y { color: var(--c-teal) !important; font-weight: 700; }
+  .cmp-n { color: var(--c-faint) !important; }
+  .cmp-r:last-child { background: var(--c-panel-2); }
+  .cmp-r:last-child > div { color: var(--c-text); font-weight: 600; }
+  #discover .cta-row { margin-top: 28px; }
+  #sample { text-align: left; }
+  #sample .container { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 56px; align-items: center; }
+  .np-copy { display: grid; gap: 20px; }
+  .np-card { border-radius: 14px; border: 1px solid var(--c-border); background: var(--c-panel); padding: 28px; box-shadow: 0 24px 60px rgba(0,0,0,0.4); }
+  .np-form { display: grid; gap: 16px; }
+  .np-form label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; color: var(--c-text); }
+  .np-form input { font: inherit; font-size: 16px; font-weight: 400; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--c-border); background: var(--c-bg); color: var(--c-text); width: 100%; box-sizing: border-box; }
+  .np-form input:focus { outline: 2px solid var(--c-accent); outline-offset: 1px; }
+  .np-form input[aria-invalid="true"] { border-color: #FF8A80; }
+  .np-form .btn { justify-content: center; margin-top: 4px; }
+  .np-form .btn[disabled] { opacity: 0.6; cursor: default; }
+  .np-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .np-err { display: none; font-size: 14px; color: #FFB4AB; }
+  .np-err.show { display: block; }
+  .np-done h3 { font-size: 20px; margin-bottom: 6px; }
+  .np-done p { color: var(--c-muted); }
+  @media (max-width: 900px) { #sample .container { grid-template-columns: minmax(0, 1fr); gap: 28px; } .np-card { padding: 20px; } }
+  #discover .hint { margin-top: 12px; }
+  @media (max-width: 700px) { .cmp-r { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); } .cmp-r > div { padding: 12px 10px; font-size: 13.5px; } }
+  .dp { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; margin-top: 32px; }
+  .dp-c { border: 1px solid var(--c-border); border-radius: 14px; background: var(--c-panel); overflow: hidden; display: grid; grid-template-rows: auto 1fr; box-shadow: 0 1px 2px rgba(12,24,48,.04), 0 8px 24px rgba(12,24,48,.06); }
+  .dp-t { padding: 22px 22px 18px; } .dp-t h3 { font-size: 19px; } .dp-t p { margin-top: 6px; font-size: 15px; color: var(--c-muted); }
+  .dp-v { background: #F4F7FA; border-top: 1px solid var(--c-border); padding: 18px 22px 20px; display: grid; gap: 10px; align-content: start; }
+  .f { background: #fff; border: 1px solid var(--c-border); border-radius: 10px; padding: 11px 13px; display: grid; gap: 7px; font-size: 13.5px; }
+  .f-h { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; } .f-h span { font-weight: 500; color: var(--c-muted); text-align: right; }
+  .fb { height: 7px; border-radius: 4px; background: #E2E8EF; overflow: hidden; } .fb i { display: block; height: 100%; border-radius: 4px; background: #00848B; }
+  .f small { font-size: 12.5px; color: var(--c-muted); }
+  .call { display: grid; grid-template-columns: 54px minmax(0,1fr) auto; gap: 12px; align-items: center; }
+  .cal { border-radius: 8px; border: 1px solid var(--c-border); text-align: center; overflow: hidden; line-height: 1.15; } .cal b { display: block; font-size: 19px; padding: 3px 0 5px; } .cal u { display: block; text-decoration: none; background: #00848B; color: #fff; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; padding: 3px 0; }
+  .call strong { display: block; font-size: 14px; } .chip { font-size: 12px; font-weight: 600; color: #006570; background: #E0F4F3; border-radius: 6px; padding: 4px 8px; white-space: nowrap; } .chip.g { color: #4A5A70; background: #E9EEF3; }
+  .path { display: grid; grid-template-columns: minmax(0,1fr) 26px minmax(0,1fr) 26px minmax(0,1fr); align-items: start; text-align: center; padding: 8px 0 2px; }
+  .pn { display: grid; justify-items: center; gap: 7px; font-size: 13px; line-height: 1.3; } .pn i { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: #DDF1F0; color: #00646A; } .pn.y i { background: #00848B; color: #fff; } .pn span { color: var(--c-muted); display: block; font-size: 12.5px; }
+  .ln { height: 2px; background: #5FB3B3; margin: 22px -14px 0; }
+  .gt { display: grid; grid-template-columns: 112px repeat(4, minmax(0,1fr)); font-size: 12.5px; row-gap: 9px; align-items: center; } .gt b { font-weight: 600; font-size: 13px; } .gt .m { color: var(--c-muted); text-align: center; }
+  .gb { height: 26px; border-radius: 6px; background: #CFE9E8; color: #00484F; font-weight: 600; font-size: 12px; display: flex; align-items: center; padding: 0 9px; white-space: nowrap; overflow: hidden; } .gb.d { background: #00848B; color: #fff; } .gb.w { background: #1D6B3F; color: #fff; }
+  .ill { font-size: 12.5px; color: var(--c-faint); margin-top: 12px; }
+  #discover h2.pl { margin-top: 64px; font-size: 34px; }
+  .cmp.c3 .cmp-r { grid-template-columns: minmax(0,1.3fr) repeat(2, minmax(0,1fr)); }
+  .cmp.c3 em { display: block; font-style: normal; font-size: 30px; font-weight: 800; letter-spacing: -.02em; margin: 6px 0 4px; }
+  .cmp.c3 .cmp-r:first-child > div { font-size: 16px; padding-top: 20px; padding-bottom: 18px; } .cmp.c3 .cmp-r:first-child span { font-size: 14px; }
+  .cmp-b .btn { justify-content: center; width: 100%; border-color: rgba(12,24,48,.25); } .cmp-b span { display: block; margin-top: 8px; font-size: 13px; font-weight: 500; text-align: center; color: var(--c-muted); }
+  .cmp.c3 .cmp-b > div { padding-top: 18px; padding-bottom: 18px; }
+  .cmp.c3 .pro { background: rgba(0,180,179,.07); }
+  @media (max-width: 900px) { .dp { grid-template-columns: minmax(0,1fr); } }
+  @media (max-width: 700px) { .dp-t, .dp-v { padding-left: 16px; padding-right: 16px; } .call { grid-template-columns: 50px minmax(0,1fr); } .call .chip { grid-column: 2; justify-self: start; } .gt { grid-template-columns: 84px repeat(4, minmax(0,1fr)); } .gb { font-size: 11px; padding: 0 4px; }
+    .cmp.c3 .cmp-r { grid-template-columns: repeat(2, minmax(0,1fr)); } .cmp.c3 .cmp-r > div:first-child { grid-column: 1 / -1; font-weight: 600; padding-bottom: 2px; } .cmp.c3 .cmp-r > div + div { border-left: 0; padding-top: 4px; } .cmp.c3 .cmp-r:first-child > div:first-child, .cmp.c3 .cmp-b > div:first-child { display: none; } .cmp.c3 .cmp-r:first-child > div + div { padding-top: 14px; } .cmp.c3 .cmp-b > div + div { padding-top: 14px; } .cmp.c3 em { font-size: 24px; } .cmp.c3 .btn { padding: 0 10px; font-size: 15px; } }
+  </style>''')
+NP_DISCOVER='https://discover.givalgo.ai/nonprofits'
+# The page body, as approved in the Discover session's draft. The three trial
+# buttons go to Discover; the hero's second button scrolls to the Discover section.
+# Each carries utm tags (utm_content says which button) so Discover can tell which sign-ups came from this page.
+NP_MAIN='''<main id="main">
+<section class="uc-hero dark" id="top">
+  <div class="container">
+    <div class="col-text"><div class="eyebrow">FOR NONPROFITS &amp; GRANTSEEKERS</div><h1>Find the foundations that fund work like yours.</h1><p class="lead">See the foundations most likely to fund you, ranked, with the grants that prove it. Get them as a PDF report we build for you, or work through them yourself in Discover Pro.</p><div class="cta-row"><a class="btn btn-primary" href="#sample">Get the report</a><a class="btn btn-outline" href="#discover">Try Discover Pro free for 7 days</a></div><p class="hint">The report is a one-time $39, and your first five foundations are free.</p></div>
+    <div class="uc-visual"><div class="verify-card rp"><div class="lh"><b>Funder Match Report</b><span>Illustrative example</span></div><div class="lr"><div class="lr-t"><b><span class="rp-n">1</span>A family foundation</b><span>San Antonio, TX</span></div><div class="rp-k">WHY IT FITS</div><ul><li>Funded 18 organizations like yours, 14 within 50 miles</li><li>Typically $15K a grant to organizations your size</li><li>Gives 63% of its grant dollars in Texas</li></ul><div class="rp-ok">Its 2024 return says it accepts applications</div><div class="rp-k">ORGANIZATIONS LIKE YOURS IT FUNDED</div><ul><li>A family services nonprofit: $25,500 in 2024 <span>($115,500 in total, 2020 to 2024)</span></li><li>A youth nonprofit: $20,500 in 2024 <span>($130,500 in total)</span></li><li><span>and 16 more, each named</span></li></ul><div class="rp-k">A WAY IN</div><div class="rp-w">A foundation that already funds you also funds 38 of the organizations this one funds.</div></div><div class="lr rp-more">The same detail for every funder in your top 50, ranked.</div></div></div>
+  </div>
+</section>
+<section class="sec" id="features">
+  <div class="container">
+    <div class="eyebrow">WHAT'S IN THE REPORT</div>
+    <h2>The evidence on every funder, not a list of names.</h2>
+    <p class="lead lead-narrow">A list of names leaves the research to you. The report does it for you. Each foundation comes with the grants it made to organizations like yours, so you can judge the fit yourself.</p>
+    <div class="uc-grid"><div class="uc-tile"><h3>Why each funder fits</h3><p>How many organizations like yours it has funded, how many of them are within 50 miles, and over which years.</p></div><div class="uc-tile"><h3>What to ask for</h3><p>Its typical grant to organizations your size, and what share of your budget that would be.</p></div><div class="uc-tile"><h3>Where it gives</h3><p>The share of its grant dollars that stays in your state, from the addresses of the organizations it funds.</p></div><div class="uc-tile"><h3>Whether it is open to you</h3><p>What its latest tax return says about taking applications, and whether it funded any organization for the first time last year.</p></div><div class="uc-tile"><h3>The grants behind it</h3><p>Every organization like yours it funded, by name, with the amount, the year and the total over time.</p></div><div class="uc-tile"><h3>A way in</h3><p>A foundation that already funds you and funds the same organizations as this one. That is an introduction you can ask for.</p></div></div>
+  </div>
+</section>
+<section class="sec sec-alt" id="discover">
+  <div class="container">
+    <div class="eyebrow">DISCOVER PRO</div>
+    <h2>Or work your funders yourself.</h2>
+    <p class="lead lead-narrow">Discover is the app our report comes from. It starts with the same ranked foundations, then helps you find the deadlines, the introductions and the next step.</p>
+    <div class="dp"><div class="dp-c"><div class="dp-t"><h3>Your funders, ranked</h3><p>Type your organization's name. Discover finds nonprofits like yours and ranks the foundations that fund them, with a typical grant for your size.</p></div><div class="dp-v"><div class="f"><div class="f-h"><div>1. A family foundation</div><span>San Antonio, TX</span></div><div class="fb"><i style="width:92%"></i></div><small>Funded 18 organizations like yours · typically $15K</small></div><div class="f"><div class="f-h"><div>2. A community health fund</div><span>Austin, TX</span></div><div class="fb"><i style="width:78%"></i></div><small>Funded 11 organizations like yours · typically $25K</small></div><div class="f"><div class="f-h"><div>3. A company foundation</div><span>Dallas, TX</span></div><div class="fb"><i style="width:66%"></i></div><small>Funded 9 organizations like yours · typically $10K</small></div></div></div><div class="dp-c"><div class="dp-t"><h3>Calls you can apply to now</h3><p>Deadlines from foundations' own websites and tax returns, matched to the funders on your list, with how to apply.</p></div><div class="dp-v"><div class="f call"><div class="cal"><u>FEB</u><b>12</b></div><div><strong>Youth programs grant</strong><small>A family foundation, $10K to $25K</small></div><span class="chip ">Open now</span></div><div class="f call"><div class="cal"><u>MAR</u><b>1</b></div><div><strong>Spring letter of inquiry</strong><small>A community health fund</small></div><span class="chip g">Opens Jan 15</span></div><div class="f call"><div class="cal"><u>MAY</u><b>15</b></div><div><strong>Community grants round</strong><small>A company foundation</small></div><span class="chip g">Usually in May</span></div></div></div><div class="dp-c"><div class="dp-t"><h3>Who you already know</h3><p>See each foundation's trustees and staff, and where your own board overlaps with theirs. Mark the people you know.</p></div><div class="dp-v"><div class="f"><div class="path"><div class="pn y"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.200-6 8-6s6.800 2 8 6"/></svg></i><div><b>Your board chair</b></div></div><div class="ln"></div><div class="pn"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v9M10 10v9M14 10v9M19 10v9M3 20h18"/></svg></i><div><b>A youth nonprofit</b><span>both on its board</span></div></div><div class="ln"></div><div class="pn"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.200-6 8-6s6.800 2 8 6"/></svg></i><div><b>A trustee</b><span>a family foundation</span></div></div></div></div><div class="f"><div class="f-h"><div>A way in</div><span>Ask for an introduction</span></div><small>You share a board with someone who helps decide its grants.</small></div></div></div><div class="dp-c"><div class="dp-t"><h3>A plan for each program</h3><p>Give each program its own funder list. Track every ask, put deadlines on your calendar, and get an email when a funder changes.</p></div><div class="dp-v"><div class="f"><div class="gt"><span></span><span class="m">Jan</span><span class="m">Feb</span><span class="m">Mar</span><span class="m">Apr</span><b>Family fdn.</b><span class="gb" style="grid-column:2/4">Planned</span><span class="gb d" style="grid-column:4/6">Applied, $15K</span><b>Health fund</b><span class="gb" style="grid-column:2/4">Letter of inquiry</span><span class="gb" style="grid-column:4/6;background:#E9EEF3;color:#4A5A70">Decision</span><b>Company fdn.</b><span class="gb w" style="grid-column:2/4">Awarded, $10K</span><span class="gb" style="grid-column:4/6;background:#E9EEF3;color:#4A5A70">Report due</span></div></div><div class="f"><div class="f-h"><div>New this week</div><span>1 alert</span></div><small>A community health fund opened its spring round.</small></div></div></div></div>
+    <p class="ill">Illustrative examples.</p>
+    <div class="cta-row"><a class="btn btn-primary" href="@@NP_DISCOVER@@?utm_source=givalgo.ai&amp;utm_medium=landing&amp;utm_campaign=for-nonprofits&amp;utm_content=features-cta">Start your 7-day free trial</a><span class="hint" style="margin-top:0;font-size:14px">No card needed. Then $25 a month, or $20 a month billed annually.</span></div>
+    <h2 class="pl">Two ways to find your funders.</h2>
+    <div class="cmp c3"><div class="cmp-r"><div></div><div>Funder Match Report<em>$39</em><span>One time. A PDF we email you.</span></div><div class="pro">Discover Pro<em>7 days free</em><span>Then $25 a month, or $20 a month billed annually.</span></div></div><div class="cmp-r"><div>Foundations ranked for you</div><div>Your top 50</div><div class="pro">Your top 50, plus up to 50 for each program</div></div><div class="cmp-r"><div>The evidence: grants, typical size, where it gives</div><div class="cmp-y">Yes</div><div class="cmp-y pro">Yes</div></div><div class="cmp-r"><div>A way in through a funder you already have</div><div class="cmp-y">Yes</div><div class="cmp-y pro">Yes</div></div><div class="cmp-r"><div>How to apply and deadlines</div><div>From its tax return</div><div class="pro">From its tax return and its website</div></div><div class="cmp-r"><div>Stays current</div><div>A snapshot from the day we build it</div><div class="cmp-y pro">Yes</div></div><div class="cmp-r"><div>Open calls, with dates and links</div><div class="cmp-n">No</div><div class="cmp-y pro">Yes</div></div><div class="cmp-r"><div>Who you know at each foundation</div><div class="cmp-n">No</div><div class="cmp-y pro">Yes</div></div><div class="cmp-r"><div>Funders side by side, with a PDF for your board</div><div class="cmp-n">No</div><div class="cmp-y pro">Yes</div></div><div class="cmp-r"><div>A funder list for each program, calendar and alerts</div><div class="cmp-n">No</div><div class="cmp-y pro">Yes</div></div><div class="cmp-r cmp-b"><div></div><div><a class="btn btn-outline" href="#sample">Get the report</a><span>First five foundations free</span></div><div class="pro"><a class="btn btn-primary" href="@@NP_DISCOVER@@?utm_source=givalgo.ai&amp;utm_medium=landing&amp;utm_campaign=for-nonprofits&amp;utm_content=compare-table">Start free trial</a><span>No card needed</span></div></div></div>
+  </div>
+</section>
+<section class="sec close" id="sample">
+  <div class="container">
+    <div class="np-copy"><h2>Get your report.</h2>
+    <p class="lead">Tell us where to send it. Within two business days we email your first five foundations, free and in full detail. If you want the rest of your top 50, the full report is $39.</p>
+    <p class="hint">Got our email? You can also reply "yes" to it. Rather do it yourself? <a href="@@NP_DISCOVER@@?utm_source=givalgo.ai&amp;utm_medium=landing&amp;utm_campaign=for-nonprofits&amp;utm_content=form-hint">Start a Discover Pro trial</a>.</p></div>
+    <div class="np-card">
+    <form class="np-form" id="np-form" novalidate>
+      <label>Your name<input type="text" name="full_name" autocomplete="name" required maxlength="120"></label>
+      <label>Organization you want funders for<input type="text" name="organization" autocomplete="organization" required maxlength="160"></label>
+      <label>Work email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      <div class="np-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button type="submit" class="btn btn-primary">Send my first five</button>
+      <p class="np-err" id="np-err" role="alert"></p>
+    </form>
+    <div class="np-done" id="np-done" hidden aria-live="polite"><h3 id="np-done-title">Thanks. Your first five foundations are on the way.</h3><p id="np-done-text"></p></div>
+    </div>
+  </div>
+</section>
+</main>
+'''.replace('@@NP_DISCOVER@@',NP_DISCOVER)
+NP_JS='''<script>
+(function () {
+  var ENDPOINT = "@@NP_ENDPOINT@@";
+  var form = document.getElementById("np-form"), err = document.getElementById("np-err"), done = document.getElementById("np-done");
+  if (!form) return;
+  var EMAIL = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/;
+  function val(n) { return form.elements[n].value.replace(/\\s+/g, " ").trim(); }
+  function fail(msg) { err.textContent = msg; err.classList.add("show"); }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    err.classList.remove("show");
+    var bad = ["full_name", "organization", "email"].filter(function (n) {
+      var ok = n === "email" ? EMAIL.test(val(n)) : val(n).length >= 2;
+      form.elements[n].setAttribute("aria-invalid", ok ? "false" : "true");
+      return !ok;
+    });
+    if (bad.length) { form.elements[bad[0]].focus(); fail(bad[0] === "email" ? "Please enter a valid work email." : "Please fill in your name and your organization."); return; }
+    if (!ENDPOINT) { fail("This form isn't connected yet. Please email nishant@givalgo.ai with your organization's name."); return; }
+    var btn = form.querySelector("button"), label = btn.textContent;
+    btn.disabled = true; btn.textContent = "Sending…";
+    var ctrl = new AbortController(), timer = setTimeout(function () { ctrl.abort(); }, 20000);
+    // A form-encoded body keeps this a "simple" CORS request, which is what
+    // Apps Script web apps accept (they can't answer a preflight).
+    fetch(ENDPOINT, { method: "POST", signal: ctrl.signal, body: new URLSearchParams({
+      full_name: val("full_name"), organization: val("organization"), email: val("email"),
+      website: form.elements.website.value, source: "for-nonprofits" }) })
+      .then(function (res) { return res.json().catch(function () { return {}; }).then(function (d) { if (!res.ok || !d.ok) throw new Error(d.error || "HTTP " + res.status); }); })
+      .then(function () {
+        document.getElementById("np-done-title").textContent = "Thanks, " + val("full_name").split(" ")[0] + ". Your first five foundations are on the way.";
+        document.getElementById("np-done-text").textContent = "We'll email your first five foundations for " + val("organization") + " to " + val("email") + " within two business days.";
+        form.hidden = true; done.hidden = false;
+        if (window.gtag) gtag("event", "preview_request");
+      })
+      .catch(function (e2) {
+        fail(e2 && e2.message === "invalid" ? "Something in the form doesn't look right. Please check your details and try again."
+          : "We couldn't send your request. Please try again, or email nishant@givalgo.ai.");
+      })
+      .then(function () { clearTimeout(timer); btn.disabled = false; btn.textContent = label; });
+  });
+})();
+</script>
+'''.replace('@@NP_ENDPOINT@@',NP_ENDPOINT)
+NP_MODAL=_swap(MODAL,'Book a Demo','Book a call')
+NP_MODAL=_swap(NP_MODAL,"Schedule a 30-minute call with one of our co-founders. We'll walk you through the platform and discuss your use case.","Prefer to talk? Tell one of our co-founders about your organization and we'll bring your report preview to the call.")
+NP_MODAL=_swap(NP_MODAL,"30 minutes · No commitment · We'll send a calendar invite","Plan on 15 minutes. The calendar holds 30 in case you have questions.")
+html=(head('For Nonprofits and Grantseekers | Givalgo','See the foundations most likely to fund your nonprofit, ranked, with the grants that prove it. Get a Funder Match Report (five foundations free, then a one-time $39) or try Discover Pro free for 7 days.','https://givalgo.ai/for/nonprofits/',NP_CSS)
+      +'<body>\n\n'+NP_MODAL+'\n<div id="main-site">\n'+_swap(nav(current='/for/nonprofits/')+NP_MAIN+footer(True),'Book a demo','Book a call')+'</div>\n'+scripts(False)+NP_JS+'</body>\n</html>\n').replace('@@LOGO@@',LOGO)
+os.makedirs(os.path.join(R,'for/nonprofits'), exist_ok=True)
+open(os.path.join(R,'for/nonprofits','index.html'),'w').write(html)
+print('for/nonprofits', len(html))
+
 # ---------------- /team/ ----------------
 LI_ICON='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3V9.75zM9.5 9.75h3.8v1.55h.05c.53-.95 1.83-1.95 3.76-1.95 4.02 0 4.76 2.5 4.76 5.76V21h-4v-5.2c0-1.24-.02-2.84-1.83-2.84-1.83 0-2.11 1.35-2.11 2.75V21h-4V9.75z"/></svg>'
 MAIL_ICON='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3.5 7l8.5 6 8.5-6"></path></svg>'
@@ -771,7 +943,7 @@ for m in INSIGHTS:
 # ---------------- sitemap.xml ----------------
 SITEMAP_BASE=[('https://givalgo.ai/','2026-09-18','1.0'),('https://givalgo.ai/pricing/','2026-09-18','0.8'),
               ('https://givalgo.ai/for/daf-sponsors/','2026-09-18','0.8'),('https://givalgo.ai/for/platforms/','2026-09-18','0.8'),
-              ('https://givalgo.ai/for/foundations/','2026-09-18','0.8'),('https://givalgo.ai/for/cpas/','2026-12-07','0.8'),('https://givalgo.ai/team/','2026-12-14','0.6')]
+              ('https://givalgo.ai/for/foundations/','2026-09-18','0.8'),('https://givalgo.ai/for/cpas/','2026-12-07','0.8'),('https://givalgo.ai/for/nonprofits/','2026-12-14','0.8'),('https://givalgo.ai/team/','2026-12-14','0.6')]
 sm=SITEMAP_BASE+[('https://givalgo.ai/insights/',INSIGHTS[0]['date'],'0.8')]+[('https://givalgo.ai/insights/%s/'%m['slug'],m.get('updated',m['date']),'0.7') for m in INSIGHTS]
 open(os.path.join(R,'sitemap.xml'),'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + ''.join('  <url><loc>%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n'%u for u in sm) + '</urlset>\n')

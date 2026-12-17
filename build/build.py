@@ -78,7 +78,7 @@ USECASE_LINKS=[('/for/daf-sponsors/','DAF sponsors &amp; community foundations',
                ('/for/platforms/','Grant management &amp; giving platforms','Embed verification and data in your product'),
                ('/for/foundations/','Private &amp; corporate foundations','Prospect, vet, and brief in one workspace'),
                ('/for/cpas/','CPA and Tax Consultants','Researched lists of nonprofit prospects'),
-               ('/for/nonprofits/','Nonprofits &amp; grantseekers','A report on the foundations likely to fund you')]
+               ('/for/nonprofits/','Nonprofits &amp; grantseekers','The foundations most likely to fund you')]
 ABOUT_LINKS=[('/team/','Team','The founders behind Givalgo'),
              ('/insights/','Insights','Data and analysis on US giving')]
 def nav(on_pricing=False, current=None):
@@ -676,62 +676,84 @@ NP_CSS=CPA_CSS.replace('  </style>','''  .rp-k { font-size: 11px; font-weight: 7
   @media (max-width: 900px) { #sample .container { grid-template-columns: minmax(0, 1fr); gap: 28px; } .np-card { padding: 20px; } }
   #discover .hint { margin-top: 12px; }
   @media (max-width: 700px) { .cmp-r { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); } .cmp-r > div { padding: 12px 10px; font-size: 13.5px; } }
+  .dp { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; margin-top: 32px; }
+  .dp-c { border: 1px solid var(--c-border); border-radius: 14px; background: var(--c-panel); overflow: hidden; display: grid; grid-template-rows: auto 1fr; box-shadow: 0 1px 2px rgba(12,24,48,.04), 0 8px 24px rgba(12,24,48,.06); }
+  .dp-t { padding: 22px 22px 18px; } .dp-t h3 { font-size: 19px; } .dp-t p { margin-top: 6px; font-size: 15px; color: var(--c-muted); }
+  .dp-v { background: #F4F7FA; border-top: 1px solid var(--c-border); padding: 18px 22px 20px; display: grid; gap: 10px; align-content: start; }
+  .f { background: #fff; border: 1px solid var(--c-border); border-radius: 10px; padding: 11px 13px; display: grid; gap: 7px; font-size: 13.5px; }
+  .f-h { display: flex; justify-content: space-between; gap: 10px; font-weight: 700; } .f-h span { font-weight: 500; color: var(--c-muted); text-align: right; }
+  .fb { height: 7px; border-radius: 4px; background: #E2E8EF; overflow: hidden; } .fb i { display: block; height: 100%; border-radius: 4px; background: #00848B; }
+  .f small { font-size: 12.5px; color: var(--c-muted); }
+  .call { display: grid; grid-template-columns: 54px minmax(0,1fr) auto; gap: 12px; align-items: center; }
+  .cal { border-radius: 8px; border: 1px solid var(--c-border); text-align: center; overflow: hidden; line-height: 1.15; } .cal b { display: block; font-size: 19px; padding: 3px 0 5px; } .cal u { display: block; text-decoration: none; background: #00848B; color: #fff; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; padding: 3px 0; }
+  .call strong { display: block; font-size: 14px; } .chip { font-size: 12px; font-weight: 600; color: #006570; background: #E0F4F3; border-radius: 6px; padding: 4px 8px; white-space: nowrap; } .chip.g { color: #4A5A70; background: #E9EEF3; }
+  .path { display: grid; grid-template-columns: minmax(0,1fr) 26px minmax(0,1fr) 26px minmax(0,1fr); align-items: start; text-align: center; padding: 8px 0 2px; }
+  .pn { display: grid; justify-items: center; gap: 7px; font-size: 13px; line-height: 1.3; } .pn i { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: #DDF1F0; color: #00646A; } .pn.y i { background: #00848B; color: #fff; } .pn span { color: var(--c-muted); display: block; font-size: 12.5px; }
+  .ln { height: 2px; background: #5FB3B3; margin: 22px -14px 0; }
+  .gt { display: grid; grid-template-columns: 112px repeat(4, minmax(0,1fr)); font-size: 12.5px; row-gap: 9px; align-items: center; } .gt b { font-weight: 600; font-size: 13px; } .gt .m { color: var(--c-muted); text-align: center; }
+  .gb { height: 26px; border-radius: 6px; background: #CFE9E8; color: #00484F; font-weight: 600; font-size: 12px; display: flex; align-items: center; padding: 0 9px; white-space: nowrap; overflow: hidden; } .gb.d { background: #00848B; color: #fff; } .gb.w { background: #1D6B3F; color: #fff; }
+  .ill { font-size: 12.5px; color: var(--c-faint); margin-top: 12px; }
+  #discover h2.pl { margin-top: 64px; font-size: 34px; }
+  .cmp.c3 .cmp-r { grid-template-columns: minmax(0,1.3fr) repeat(2, minmax(0,1fr)); }
+  .cmp.c3 em { display: block; font-style: normal; font-size: 30px; font-weight: 800; letter-spacing: -.02em; margin: 6px 0 4px; }
+  .cmp.c3 .cmp-r:first-child > div { font-size: 16px; padding-top: 20px; padding-bottom: 18px; } .cmp.c3 .cmp-r:first-child span { font-size: 14px; }
+  .cmp-b .btn { justify-content: center; width: 100%; border-color: rgba(12,24,48,.25); } .cmp-b span { display: block; margin-top: 8px; font-size: 13px; font-weight: 500; text-align: center; color: var(--c-muted); }
+  .cmp.c3 .cmp-b > div { padding-top: 18px; padding-bottom: 18px; }
+  .cmp.c3 .pro { background: rgba(0,180,179,.07); }
+  @media (max-width: 900px) { .dp { grid-template-columns: minmax(0,1fr); } }
+  @media (max-width: 700px) { .dp-t, .dp-v { padding-left: 16px; padding-right: 16px; } .call { grid-template-columns: 50px minmax(0,1fr); } .call .chip { grid-column: 2; justify-self: start; } .gt { grid-template-columns: 84px repeat(4, minmax(0,1fr)); } .gb { font-size: 11px; padding: 0 6px; }
+    .cmp.c3 .cmp-r { grid-template-columns: repeat(2, minmax(0,1fr)); } .cmp.c3 .cmp-r > div:first-child { grid-column: 1 / -1; font-weight: 600; padding-bottom: 2px; } .cmp.c3 .cmp-r > div + div { border-left: 0; padding-top: 4px; } .cmp.c3 .cmp-r:first-child > div:first-child, .cmp.c3 .cmp-b > div:first-child { display: none; } .cmp.c3 .cmp-r:first-child > div + div { padding-top: 14px; } .cmp.c3 .cmp-b > div + div { padding-top: 14px; } .cmp.c3 em { font-size: 24px; } .cmp.c3 .btn { padding: 0 10px; font-size: 15px; } }
   </style>''')
-NP_REPORT=('<div class="verify-card rp"><div class="lh"><b>Funder Match Report</b><span>Illustrative example</span></div>'
- '<div class="lr"><div class="lr-t"><b><span class="rp-n">1</span>A family foundation</b><span>San Antonio, TX</span></div>'
- '<div class="rp-k">WHY IT FITS</div><ul><li>Funded 18 organizations like yours, 14 within 50 miles</li><li>Typically $15K a grant to organizations your size</li><li>Gives 63% of its grant dollars in Texas</li></ul>'
- '<div class="rp-ok">Its 2024 return says it accepts applications</div>'
- '<div class="rp-k">ORGANIZATIONS LIKE YOURS IT FUNDED</div><ul><li>A family services nonprofit: $25,500 in 2024 <span>($115,500 in total, 2020 to 2024)</span></li><li>A youth nonprofit: $20,500 in 2024 <span>($130,500 in total)</span></li><li><span>and 16 more, each named</span></li></ul>'
- '<div class="rp-k">A WAY IN</div><div class="rp-w">A foundation that already funds you also funds 38 of the organizations this one funds.</div></div>'
- '<div class="lr rp-more">The same detail for every funder in your top 50, ranked.</div></div>')
-NP_TILES=[('Why each funder fits','How many organizations like yours it has funded, how many of them are within 50 miles, and over which years.'),
- ('What to ask for','Its typical grant to organizations your size, and what share of your budget that would be.'),
- ('Where it gives','The share of its grant dollars that stays in your state, from the addresses of the organizations it funds.'),
- ('Whether it is open to you','What its latest tax return says about taking applications, and whether it funded any organization for the first time last year.'),
- ('The grants behind it','Every organization like yours it funded, by name, with the amount, the year and the total over time.'),
- ('A way in','A foundation that already funds you and funds the same organizations as this one. That is an introduction you can ask for.')]
 NP_DISCOVER='https://discover.givalgo.ai/nonprofits'
-Y='<div class="cmp-y">Yes</div>'; N='<div class="cmp-n">Not included</div>'
-def _c(t): return '<div>%s</div>'%t
-NP_CMP=[('Foundations that fund organizations like yours, ranked', _c('Your top 50'), _c('Every funder we rank')),
- ('The evidence on each: its grants, typical size, where it gives', Y, Y),
- ('A way in through a funder you already have', Y, Y),
- ('Kept current as new filings come in', _c('A snapshot from the day we build it'), Y),
- ('How to apply and deadlines', _c('What its tax return says'), _c('Its tax return and its own website')),
- ('People on your board or staff who know someone at a funder', N, Y),
- ('Funding calls that are open now', N, Y),
- ('Funders side by side, with a PDF for your board', N, Y),
- ('A funder list for each program, deadlines on your calendar, and alerts', N, Y),
- ('Price', _c('Five foundations free, then a one-time $39'), _c('Free to start. Pro is $20 a month, billed annually'))]
-def _np_tiles(tiles): return ''.join('<div class="uc-tile"><h3>%s</h3><p>%s</p></div>'%t for t in tiles)
-NP_MAIN=('<main id="main">\n<section class="uc-hero dark" id="top">\n  <div class="container">\n'
- '    <div class="col-text"><div class="eyebrow">FOR NONPROFITS &amp; GRANTSEEKERS</div><h1>Find the foundations that fund work like yours.</h1>'
- '<p class="lead">We send you a Funder Match Report: a PDF that ranks the foundations most likely to fund you and shows the evidence for each one, taken from IRS filings. Your first five foundations are free.</p>'
- '<div class="cta-row"><a class="btn btn-primary" href="#sample">Get your free preview</a><a class="btn btn-outline" href="#features">See what\'s in the report</a></div><p class="hint">No call, no card, no subscription</p></div>\n'
- '    <div class="uc-visual">'+NP_REPORT+'</div>\n  </div>\n</section>\n'
- '<section class="sec" id="features">\n  <div class="container">\n    <div class="eyebrow">WHAT\'S IN THE REPORT</div>\n    <h2>The evidence on every funder, not a list of names.</h2>\n'
- '    <p class="lead lead-narrow">A list of names leaves the research to you. The report does it for you. Each foundation comes with the grants it made to organizations like yours, so you can judge the fit yourself.</p>\n    <div class="uc-grid">'
- + _np_tiles(NP_TILES)
- + '</div>\n  </div>\n</section>\n'
- '<section class="sec sec-alt" id="discover">\n  <div class="container">\n    <div class="eyebrow">DISCOVER FOR NONPROFITS</div>\n    <h2>Want more than a one-time report?</h2>\n'
- '    <p class="lead lead-narrow">The report is a snapshot: we do the research and send you a PDF. Discover is the app that research comes from. Type your organization\'s name and work the same funders yourself, as they change.</p>\n'
- '    <div class="cmp"><div class="cmp-r"><div></div><div>Funder Match Report<span>The PDF we email you</span></div><div>Discover<span>The app, yours to use</span></div></div>'
- + ''.join('<div class="cmp-r"><div>%s</div>%s%s</div>'%r for r in NP_CMP)
- + '</div>\n    <div class="cta-row"><a class="btn btn-primary" href="%s">Try Discover free</a><a class="btn btn-outline" href="#sample">Or start with the report</a></div>\n'%NP_DISCOVER
- + '  </div>\n</section>\n'
- '<section class="sec close" id="sample">\n  <div class="container">\n    <div class="np-copy"><h2>Get your free preview.</h2>\n'
- '    <p class="lead">Tell us where to send it. We\'ll email a Funder Match Report preview for your organization: five foundations, in full detail, within two business days.</p>\n'
- '    <p class="hint">Got our email? You can also reply "yes" to it. Prefer to look yourself? <a href="%s">Try Discover free</a>.</p></div>\n'%NP_DISCOVER+
- '    <div class="np-card">\n'
- '    <form class="np-form" id="np-form" novalidate>\n'
- '      <label>Your name<input type="text" name="full_name" autocomplete="name" required maxlength="120"></label>\n'
- '      <label>Organization you want funders for<input type="text" name="organization" autocomplete="organization" required maxlength="160"></label>\n'
- '      <label>Work email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>\n'
- '      <div class="np-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>\n'
- '      <button type="submit" class="btn btn-primary">Send my free preview</button>\n'
- '      <p class="np-err" id="np-err" role="alert"></p>\n'
- '    </form>\n'
- '    <div class="np-done" id="np-done" hidden aria-live="polite"><h3 id="np-done-title">Thanks. Your preview is on its way.</h3><p id="np-done-text"></p></div>\n    </div>\n  </div>\n</section>\n</main>\n')
+# The page body, as approved in the Discover session's draft. The three trial
+# buttons go to Discover; the hero's second button scrolls to the Discover section.
+NP_MAIN='''<main id="main">
+<section class="uc-hero dark" id="top">
+  <div class="container">
+    <div class="col-text"><div class="eyebrow">FOR NONPROFITS &amp; GRANTSEEKERS</div><h1>Find the foundations that fund work like yours.</h1><p class="lead">See the foundations most likely to fund you, ranked, with the grants that prove it. Get them as a PDF report we build for you, or work through them yourself in Discover Pro.</p><div class="cta-row"><a class="btn btn-primary" href="#sample">Get the report</a><a class="btn btn-outline" href="#discover">Try Discover Pro free for 7 days</a></div><p class="hint">The report is a one-time $39, and your first five foundations are free.</p></div>
+    <div class="uc-visual"><div class="verify-card rp"><div class="lh"><b>Funder Match Report</b><span>Illustrative example</span></div><div class="lr"><div class="lr-t"><b><span class="rp-n">1</span>A family foundation</b><span>San Antonio, TX</span></div><div class="rp-k">WHY IT FITS</div><ul><li>Funded 18 organizations like yours, 14 within 50 miles</li><li>Typically $15K a grant to organizations your size</li><li>Gives 63% of its grant dollars in Texas</li></ul><div class="rp-ok">Its 2024 return says it accepts applications</div><div class="rp-k">ORGANIZATIONS LIKE YOURS IT FUNDED</div><ul><li>A family services nonprofit: $25,500 in 2024 <span>($115,500 in total, 2020 to 2024)</span></li><li>A youth nonprofit: $20,500 in 2024 <span>($130,500 in total)</span></li><li><span>and 16 more, each named</span></li></ul><div class="rp-k">A WAY IN</div><div class="rp-w">A foundation that already funds you also funds 38 of the organizations this one funds.</div></div><div class="lr rp-more">The same detail for every funder in your top 50, ranked.</div></div></div>
+  </div>
+</section>
+<section class="sec" id="features">
+  <div class="container">
+    <div class="eyebrow">WHAT'S IN THE REPORT</div>
+    <h2>The evidence on every funder, not a list of names.</h2>
+    <p class="lead lead-narrow">A list of names leaves the research to you. The report does it for you. Each foundation comes with the grants it made to organizations like yours, so you can judge the fit yourself.</p>
+    <div class="uc-grid"><div class="uc-tile"><h3>Why each funder fits</h3><p>How many organizations like yours it has funded, how many of them are within 50 miles, and over which years.</p></div><div class="uc-tile"><h3>What to ask for</h3><p>Its typical grant to organizations your size, and what share of your budget that would be.</p></div><div class="uc-tile"><h3>Where it gives</h3><p>The share of its grant dollars that stays in your state, from the addresses of the organizations it funds.</p></div><div class="uc-tile"><h3>Whether it is open to you</h3><p>What its latest tax return says about taking applications, and whether it funded any organization for the first time last year.</p></div><div class="uc-tile"><h3>The grants behind it</h3><p>Every organization like yours it funded, by name, with the amount, the year and the total over time.</p></div><div class="uc-tile"><h3>A way in</h3><p>A foundation that already funds you and funds the same organizations as this one. That is an introduction you can ask for.</p></div></div>
+  </div>
+</section>
+<section class="sec sec-alt" id="discover">
+  <div class="container">
+    <div class="eyebrow">DISCOVER PRO</div>
+    <h2>Or work your funders yourself.</h2>
+    <p class="lead lead-narrow">Discover is the app our report comes from. It starts with the same ranked foundations, then helps you find the deadlines, the introductions and the next step.</p>
+    <div class="dp"><div class="dp-c"><div class="dp-t"><h3>Your funders, ranked</h3><p>Type your organization's name. Discover finds nonprofits like yours and ranks the foundations that fund them, with a typical grant for your size.</p></div><div class="dp-v"><div class="f"><div class="f-h"><div>1. A family foundation</div><span>San Antonio, TX</span></div><div class="fb"><i style="width:92%"></i></div><small>Funded 18 organizations like yours · typically $15K</small></div><div class="f"><div class="f-h"><div>2. A community health fund</div><span>Austin, TX</span></div><div class="fb"><i style="width:78%"></i></div><small>Funded 11 organizations like yours · typically $25K</small></div><div class="f"><div class="f-h"><div>3. A company foundation</div><span>Dallas, TX</span></div><div class="fb"><i style="width:66%"></i></div><small>Funded 9 organizations like yours · typically $10K</small></div></div></div><div class="dp-c"><div class="dp-t"><h3>Calls you can apply to now</h3><p>Deadlines from foundations' own websites and tax returns, matched to the funders on your list, with how to apply.</p></div><div class="dp-v"><div class="f call"><div class="cal"><u>FEB</u><b>12</b></div><div><strong>Youth programs grant</strong><small>A family foundation, $10K to $25K</small></div><span class="chip ">Open now</span></div><div class="f call"><div class="cal"><u>MAR</u><b>1</b></div><div><strong>Spring letter of inquiry</strong><small>A community health fund</small></div><span class="chip g">Opens Jan 15</span></div><div class="f call"><div class="cal"><u>MAY</u><b>15</b></div><div><strong>Community grants round</strong><small>A company foundation</small></div><span class="chip g">Usually in May</span></div></div></div><div class="dp-c"><div class="dp-t"><h3>Who you already know</h3><p>See each foundation's trustees and staff, and where your own board overlaps with theirs. Mark the people you know.</p></div><div class="dp-v"><div class="f"><div class="path"><div class="pn y"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.200-6 8-6s6.800 2 8 6"/></svg></i><div><b>Your board chair</b></div></div><div class="ln"></div><div class="pn"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v9M10 10v9M14 10v9M19 10v9M3 20h18"/></svg></i><div><b>A youth nonprofit</b><span>both on its board</span></div></div><div class="ln"></div><div class="pn"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.200-6 8-6s6.800 2 8 6"/></svg></i><div><b>A trustee</b><span>a family foundation</span></div></div></div></div><div class="f"><div class="f-h"><div>A way in</div><span>Ask for an introduction</span></div><small>You share a board with someone who helps decide its grants.</small></div></div></div><div class="dp-c"><div class="dp-t"><h3>A plan for each program</h3><p>Give each program its own funder list. Track every ask, put deadlines on your calendar, and get an email when a funder changes.</p></div><div class="dp-v"><div class="f"><div class="gt"><span></span><span class="m">Jan</span><span class="m">Feb</span><span class="m">Mar</span><span class="m">Apr</span><b>Family fdn.</b><span class="gb" style="grid-column:2/4">Planned</span><span class="gb d" style="grid-column:4/6">Applied, $15K</span><b>Health fund</b><span class="gb" style="grid-column:3/5">Letter of inquiry</span><span class="gb" style="grid-column:5/6;background:#E9EEF3;color:#4A5A70">Decision</span><b>Company fdn.</b><span class="gb w" style="grid-column:2/4">Awarded, $10K</span><span class="gb" style="grid-column:4/6;background:#E9EEF3;color:#4A5A70">Report due</span></div></div><div class="f"><div class="f-h"><div>New this week</div><span>1 alert</span></div><small>A community health fund opened its spring round.</small></div></div></div></div>
+    <p class="ill">Illustrative examples.</p>
+    <div class="cta-row"><a class="btn btn-primary" href="@@NP_DISCOVER@@">Start your 7-day free trial</a><span class="hint" style="margin-top:0;font-size:14px">No card needed. Then $25 a month, or $20 a month billed annually.</span></div>
+    <h2 class="pl">Two ways to find your funders.</h2>
+    <div class="cmp c3"><div class="cmp-r"><div></div><div>Funder Match Report<em>$39</em><span>One time. A PDF we email you.</span></div><div class="pro">Discover Pro<em>7 days free</em><span>Then $25 a month, or $20 a month billed annually.</span></div></div><div class="cmp-r"><div>Foundations ranked for you</div><div>Your top 50</div><div class="pro">Your top 50, plus up to 50 for each program</div></div><div class="cmp-r"><div>The evidence: grants, typical size, where it gives</div><div class="cmp-y">Yes</div><div class="cmp-y pro">Yes</div></div><div class="cmp-r"><div>A way in through a funder you already have</div><div class="cmp-y">Yes</div><div class="cmp-y pro">Yes</div></div><div class="cmp-r"><div>How to apply and deadlines</div><div>From its tax return</div><div class="pro">From its tax return and its website</div></div><div class="cmp-r"><div>Stays current</div><div>A snapshot from the day we build it</div><div class="cmp-y pro">Yes</div></div><div class="cmp-r"><div>Open calls, with dates and links</div><div class="cmp-n">No</div><div class="cmp-y pro">Yes</div></div><div class="cmp-r"><div>Who you know at each foundation</div><div class="cmp-n">No</div><div class="cmp-y pro">Yes</div></div><div class="cmp-r"><div>Funders side by side, with a PDF for your board</div><div class="cmp-n">No</div><div class="cmp-y pro">Yes</div></div><div class="cmp-r"><div>A funder list for each program, calendar and alerts</div><div class="cmp-n">No</div><div class="cmp-y pro">Yes</div></div><div class="cmp-r cmp-b"><div></div><div><a class="btn btn-outline" href="#sample">Get the report</a><span>First five foundations free</span></div><div class="pro"><a class="btn btn-primary" href="@@NP_DISCOVER@@">Start free trial</a><span>No card needed</span></div></div></div>
+  </div>
+</section>
+<section class="sec close" id="sample">
+  <div class="container">
+    <div class="np-copy"><h2>Get your report.</h2>
+    <p class="lead">Tell us where to send it. Within two business days we email your first five foundations, free and in full detail. If you want the rest of your top 50, the full report is $39.</p>
+    <p class="hint">Got our email? You can also reply "yes" to it. Rather do it yourself? <a href="@@NP_DISCOVER@@">Start a Discover Pro trial</a>.</p></div>
+    <div class="np-card">
+    <form class="np-form" id="np-form" novalidate>
+      <label>Your name<input type="text" name="full_name" autocomplete="name" required maxlength="120"></label>
+      <label>Organization you want funders for<input type="text" name="organization" autocomplete="organization" required maxlength="160"></label>
+      <label>Work email<input type="email" name="email" autocomplete="email" required maxlength="254"></label>
+      <div class="np-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <button type="submit" class="btn btn-primary">Send my first five</button>
+      <p class="np-err" id="np-err" role="alert"></p>
+    </form>
+    <div class="np-done" id="np-done" hidden aria-live="polite"><h3 id="np-done-title">Thanks. Your preview is on its way.</h3><p id="np-done-text"></p></div>
+    </div>
+  </div>
+</section>
+</main>
+'''.replace('@@NP_DISCOVER@@',NP_DISCOVER)
 NP_JS='''<script>
 (function () {
   var ENDPOINT = "@@NP_ENDPOINT@@";
@@ -777,7 +799,7 @@ NP_JS='''<script>
 NP_MODAL=_swap(MODAL,'Book a Demo','Book a call')
 NP_MODAL=_swap(NP_MODAL,"Schedule a 30-minute call with one of our co-founders. We'll walk you through the platform and discuss your use case.","Prefer to talk? Tell one of our co-founders about your organization and we'll bring your report preview to the call.")
 NP_MODAL=_swap(NP_MODAL,"30 minutes · No commitment · We'll send a calendar invite","Plan on 15 minutes. The calendar holds 30 in case you have questions.")
-html=(head('For Nonprofits and Grantseekers | Givalgo','A Funder Match Report ranks the foundations most likely to fund your nonprofit and shows the evidence for each one, from IRS filings. Five foundations free. The full report is a one-time $39.','https://givalgo.ai/for/nonprofits/',NP_CSS)
+html=(head('For Nonprofits and Grantseekers | Givalgo','See the foundations most likely to fund your nonprofit, ranked, with the grants that prove it. Get a Funder Match Report (five foundations free, then a one-time $39) or try Discover Pro free for 7 days.','https://givalgo.ai/for/nonprofits/',NP_CSS)
       +'<body>\n\n'+NP_MODAL+'\n<div id="main-site">\n'+_swap(nav(current='/for/nonprofits/')+NP_MAIN+footer(True),'Book a demo','Book a call')+'</div>\n'+scripts(False)+NP_JS+'</body>\n</html>\n').replace('@@LOGO@@',LOGO)
 os.makedirs(os.path.join(R,'for/nonprofits'), exist_ok=True)
 open(os.path.join(R,'for/nonprofits','index.html'),'w').write(html)
